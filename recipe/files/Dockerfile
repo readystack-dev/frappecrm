@@ -4,8 +4,8 @@
 # =====================================================================
 # CPython 3.14.10 COMPILED HERE, offline (--network=none), from python.org's tarball (sha256 re-checked) and
 # the vendored build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cpython
-ARG SOURCE_DATE_EPOCH=1795644362
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
+ARG SOURCE_DATE_EPOCH=1796191712
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/frappecrm-src/python/debs/ /tmp/cpython-debs/
 COPY vendored/frappecrm-src/python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
@@ -34,8 +34,8 @@ RUN set --; for f in /tmp/cpython-debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"
 
 # Runtime: ubuntu:24.04, digest-pinned, + the interpreter compiled above; the vendored filesystem (which no longer
 # carries an interpreter) is laid over it, then site-packages, then the app.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
-ARG SOURCE_DATE_EPOCH=1795644362
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+ARG SOURCE_DATE_EPOCH=1796191712
 ENV LANG=C.UTF-8 PYTHONUNBUFFERED=1
 COPY --from=cpython /usr/local/ /usr/local/
 ADD vendored/frappecrm-src/system.tar.gz /
@@ -61,13 +61,17 @@ ENTRYPOINT ["/usr/local/bin/entrypoint-aio.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="Frappe CRM"
-LABEL org.opencontainers.image.version="v1.90.0-CE-ubuntu24.04-r7"
+LABEL org.opencontainers.image.version="v1.90.0-CE-ubuntu24.04-r8"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
-LABEL org.opencontainers.image.source="https://github.com/frappe/crm"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/frappecrm"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="frappecrm"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-python"
 LABEL com.readystack.license.disclosure="This image includes Frappe CRM (https://github.com/frappe/crm), licensed under AGPL-3.0-only, on the Frappe framework (https://github.com/frappe/frappe), licensed under MIT. No modifications have been made to the Frappe CRM source code: every file of upstream's tag is in the image unchanged, beside the frontend the build compiles from it. Lean image: Chromium, wkhtmltopdf and restic are not included. Operating-system packages come from Ubuntu's archive, unmodified. ReadyStack license holders may request the build recipe via contact@readystack.dev."
 LABEL org.opencontainers.image.revision="36bd8859f2a6345a620477bc708d0546e8c3f08a"
+LABEL readystack.upstream.source="https://github.com/frappe/crm"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/frappecrm"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/frappecrm#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 # <<< readystack OCI labels
