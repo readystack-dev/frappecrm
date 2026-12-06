@@ -6,13 +6,13 @@
 
 # Frappe CRM: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r8`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r9`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v1.90.0-CE-ubuntu24.04-r8](https://github.com/readystack-dev/frappecrm/releases/tag/v1.90.0-CE-ubuntu24.04-r8)
-- Image: [`docker.io/readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r8`](https://hub.docker.com/r/readystack/frappecrm/tags), manifest digest `sha256:e6df969a431b4847683a945bf13168d2f49c584cd4cf1257ffdceedbc082fe74`
+- Release: [v1.90.0-CE-ubuntu24.04-r9](https://github.com/readystack-dev/frappecrm/releases/tag/v1.90.0-CE-ubuntu24.04-r9)
+- Image: [`docker.io/readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r9`](https://hub.docker.com/r/readystack/frappecrm/tags), manifest digest `sha256:588d3a32b0c7318311064a271776a05ce2d341b3a4865b75fda80f403b383a2f`
 - Product page: https://readystack.dev/products/frappecrm
 - Source and build recipe: https://readystack.dev/products/frappecrm/recipe
-- Build trail: https://readystack.dev/products/frappecrm/trail/v1.90.0-CE-ubuntu24.04-r8
+- Build trail: https://readystack.dev/products/frappecrm/trail/v1.90.0-CE-ubuntu24.04-r9
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=frappecrm
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/frappe/crm.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-06 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 161 packages with copyleft licences (GPL, LGPL, MPL), 155 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`frappe`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-06; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/frappecrm.
@@ -45,7 +45,7 @@ Frappe CRM is distributed under its upstream licence (AGPL-3.0-only); the kit co
 
 ## Download
 
-From the [v1.90.0-CE-ubuntu24.04-r8 release](https://github.com/readystack-dev/frappecrm/releases/tag/v1.90.0-CE-ubuntu24.04-r8): `ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r8.tar.gz` (714.0 MB), SHA-256 `bbb8041e66ef49cd776176b695840e0f465bca5264f396c37212c857cfeb3c3c`.
+From the [v1.90.0-CE-ubuntu24.04-r9 release](https://github.com/readystack-dev/frappecrm/releases/tag/v1.90.0-CE-ubuntu24.04-r9): `ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r9.tar.gz` (714.0 MB), SHA-256 `86d7ad27fd9402d7d46820768f4182c6487efc8108513815b34ac30ee5f15262`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r8.rebuild.json.sigstore ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r8.rebuild.json
+  --bundle ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r9.rebuild.json.sigstore ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r9.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r8.tar.gz
-cd v1.90.0-CE-ubuntu24.04-r8
+tar -xpzf ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r9.tar.gz
+cd v1.90.0-CE-ubuntu24.04-r9
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r8.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-frappecrm-v1.90.0-CE-ubuntu24.04-r9.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

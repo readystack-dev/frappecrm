@@ -1,6 +1,6 @@
 {
   "build_method": "source-rebuild-python",
-  "chain_id": 1375,
+  "chain_id": 1490,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -40,9 +40,9 @@
     "python_version": "3.14",
     "ref": "v1.90.0",
     "repo": "https://github.com/frappe/crm",
-    "source_date_epoch": 1796191712,
+    "source_date_epoch": 1796517863,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r8 was cut (2026-12-02T06:08:32Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r9 was cut (2026-12-06T00:44:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch)."
   },
   "version": "v1.90.0"
 }
