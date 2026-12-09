@@ -1,14 +1,12 @@
-# ---- CPython 3.14.10 compiled from python.org's source against Ubuntu 24.04's own libraries (libssl3t64,
+# ---- CPython 3.14.11 compiled from python.org's source against Ubuntu 24.04's own libraries (libssl3t64,
 #      libsqlite3-0, libexpat1, zlib1g, ... -- debs the scan sees and apt fixes). This stage only FETCHES the
 #      tarball (python.org's sha256, pinned in strategies/frappecrm.json source.python_runtime) and the build
 #      toolchain's debs; `cpython` compiles them with gen_dockerfile.cpython_build_cmd, and the offline build runs
 #      the same command on the same vendored inputs -- the interpreter that ships is compiled with the network off. ----
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython-src
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/* && \
-    mkdir -p /vendored-python && curl -fsSL --retry 3 -o /vendored-python/Python-3.14.10.tar.xz https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz && \
-    echo "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032  /vendored-python/Python-3.14.10.tar.xz" | sha256sum -c - && \
-    curl -fsSL --retry 3 -o /vendored-python/cpython-3.14.10-7d9da92-fips-hashlib.diff https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.diff && \
-    echo "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d  /vendored-python/cpython-3.14.10-7d9da92-fips-hashlib.diff" | sha256sum -c -
+    mkdir -p /vendored-python && curl -fsSL --retry 3 -o /vendored-python/Python-3.14.11.tar.xz https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz && \
+    echo "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335  /vendored-python/Python-3.14.11.tar.xz" | sha256sum -c -
 # a FRESH pinned base, nothing installed first: the closure is then complete for the equally fresh offline stage
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython-debs
 ENV DEBIAN_FRONTEND=noninteractive
@@ -16,22 +14,19 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
       build-essential pkg-config xz-utils libssl-dev zlib1g-dev libbz2-dev libsqlite3-dev libffi-dev liblzma-dev libzstd-dev uuid-dev libexpat1-dev libncurses-dev libreadline-dev && \
     mkdir -p /debs && cp /var/cache/apt/archives/*.deb /debs/ && echo "vendored $(ls -1 /debs/*.deb | wc -l) CPython build debs"
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796517863
+ARG SOURCE_DATE_EPOCH=1796757923
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY --from=cpython-debs /debs /tmp/cpython-debs
-COPY --from=cpython-src /vendored-python/Python-3.14.10.tar.xz /tmp/Python-3.14.10.tar.xz
-COPY --from=cpython-src /vendored-python/cpython-3.14.10-7d9da92-fips-hashlib.diff /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff
+COPY --from=cpython-src /vendored-python/Python-3.14.11.tar.xz /tmp/Python-3.14.11.tar.xz
 RUN set --; for f in /tmp/cpython-debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
     for pass in 1 2 3 4 5; do [ $# -eq 0 ] || dpkg -i --skip-same-version "$@" >/dev/null 2>&1 && break; done; \
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     : "${SOURCE_DATE_EPOCH:?the CPython build needs SOURCE_DATE_EPOCH}" && \
-    echo "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032  /tmp/Python-3.14.10.tar.xz" | sha256sum -c - && \
-    mkdir -p /usr/src/python && tar -xJf /tmp/Python-3.14.10.tar.xz -C /usr/src/python --strip-components=1 --no-same-owner && \
-    echo "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d  /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff" | sha256sum -c - && \
-    patch -p1 --no-backup-if-mismatch -d /usr/src/python -i /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff && rm -f /tmp/cpython-3.14.10-7d9da92-fips-hashlib.diff && \
-    rm -rf /tmp/cpython-debs /tmp/Python-3.14.10.tar.xz && cd /usr/src/python && \
+    echo "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335  /tmp/Python-3.14.11.tar.xz" | sha256sum -c - && \
+    mkdir -p /usr/src/python && tar -xJf /tmp/Python-3.14.11.tar.xz -C /usr/src/python --strip-components=1 --no-same-owner && \
+    rm -rf /tmp/cpython-debs /tmp/Python-3.14.11.tar.xz && cd /usr/src/python && \
     export DEB_BUILD_MAINT_OPTIONS=optimize=-lto && \
     PYCF="$(dpkg-buildflags --get CFLAGS) $(dpkg-buildflags --get CPPFLAGS)" && PYLD="$(dpkg-buildflags --get LDFLAGS)" && \
     ./configure --build=x86_64-linux-gnu --prefix=/usr/local --enable-shared --enable-loadable-sqlite-extensions --enable-option-checking=fatal --disable-test-modules --without-static-libpython --with-ensurepip=install --with-system-expat --without-system-libmpdec --with-dbmliborder= py_cv_module__dbm=n/a py_cv_module__gdbm=n/a py_cv_module__tkinter=n/a && \

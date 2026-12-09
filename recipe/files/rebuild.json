@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796517863,
-    "tree_hash": "sha256:8f77e1763eea44279fafb99e78e5a5dfc74da23c337c6e2e55781d25b800ad3b"
+    "source_date_epoch": 1796757923,
+    "tree_hash": "sha256:b22808370ae39deb6a3b471e933ef8342b67ae0f697c01367be72da5e9e23d62"
   },
   "probe": {
     "skip": "this image needs db, redis-cache, redis-queue (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:7ec46212a257403f2dbb4356997e2e16178ac13d3a95f2016af88a1a869a7bc3",
-    "image_manifest_digest": "sha256:588d3a32b0c7318311064a271776a05ce2d341b3a4865b75fda80f403b383a2f",
-    "name": "docker.io/readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r9"
+    "config_digest": "sha256:0815e0374e47139046814efc5269a97b5e57baf1dc373d5e64bbced30052406f",
+    "image_manifest_digest": "sha256:9dad0ef710cb15661e94b0f4fd7d252aa972c7280d7b5dd7dcbef33cfa80f51a",
+    "name": "docker.io/readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r10"
   }
 }

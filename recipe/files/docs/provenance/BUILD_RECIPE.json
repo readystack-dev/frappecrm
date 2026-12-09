@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "frappecrm",
-  "image": "readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r9",
+  "image": "readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r10",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/frappe/crm",
@@ -9,25 +9,15 @@
     "framework_repo": "https://github.com/frappe/frappe",
     "framework_branch": "v16.53.0",
     "_source_note": "AGPL-3.0 CRM app on the MIT Frappe framework (version-16). Built via frappe_docker's bench toolchain (bench init frappe + bench get-app crm + bench build). NOT a plain pip build \u2014 the hand-kit forks frappe_docker's production Containerfile.",
-    "source_date_epoch": 1796517863,
-    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r9 was cut (2026-12-06T00:44:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch).",
+    "source_date_epoch": 1796757923,
+    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r10 was cut (2026-12-08T19:25:23Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch).",
     "commit": "36bd8859f2a6345a620477bc708d0546e8c3f08a",
     "python_version": "3.14",
     "python_runtime": {
       "provider": "ubuntu-source",
-      "version": "3.14.10",
-      "sha256": "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
-      "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the hand kit's vendor stage fetches the patch file, pinned by sha256, it ships in vendored/frappecrm-src/python/ beside the tarball, and the offline build checks and applies it again, so a customer's rebuild carries it; drop the patch when the pin moves to a release that contains it), against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release.",
-      "patches": [
-        {
-          "name": "cpython-3.14.10-7d9da92-fips-hashlib.diff",
-          "url": "https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.diff",
-          "sha256": "125404bb224770a1f9120b88075b252b0536e9bc348c89a3e7fb9dd19868ed7d",
-          "commit": "7d9da9208fc3dc126bebca6844dfe312afc43c34",
-          "python_version": "3.14.10",
-          "why": "CVE-2026-119170 is a hashlib FIPS-property regression in CPython 3.14.10 only; python.org has released no 3.14.11, so the fix is taken as upstream's own commit 7d9da92 from the 3.14 branch (gh-160923 / PR #160984, 2026-11-06), applied unmodified before configure. Owner policy 2026-11-17: apply upstream's exact fix commit ourselves rather than wait, and never hand-write a fix. The sha256 is of the commit's .diff as GitHub serves it (read 2026-11-17 for homeassistant; downloaded again and re-hashed 2026-11-23)."
-        }
-      ]
+      "version": "3.14.11",
+      "sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+      "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the hand kit's vendor stage fetches the patch file, pinned by sha256, it ships in vendored/frappecrm-src/python/ beside the tarball, and the offline build checks and applies it again, so a customer's rebuild carries it; drop the patch when the pin moves to a release that contains it), against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release."
     },
     "node_dist": {
       "version": "24.23.0",

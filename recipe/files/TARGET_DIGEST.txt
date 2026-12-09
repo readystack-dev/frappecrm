@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:588d3a32b0c7318311064a271776a05ce2d341b3a4865b75fda80f403b383a2f
-config_digest=sha256:7ec46212a257403f2dbb4356997e2e16178ac13d3a95f2016af88a1a869a7bc3
-tag=readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r9
+image_manifest_digest=sha256:9dad0ef710cb15661e94b0f4fd7d252aa972c7280d7b5dd7dcbef33cfa80f51a
+config_digest=sha256:0815e0374e47139046814efc5269a97b5e57baf1dc373d5e64bbced30052406f
+tag=readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r10
 probe_port=8080
 probe_path=/api/method/ping
 probe_timeout=300
