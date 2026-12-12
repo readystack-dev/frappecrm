@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "frappecrm",
-  "image": "readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r10",
+  "image": "readystack/frappecrm:v1.90.0-CE-ubuntu24.04-r11",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/frappe/crm",
@@ -9,8 +9,8 @@
     "framework_repo": "https://github.com/frappe/frappe",
     "framework_branch": "v16.53.0",
     "_source_note": "AGPL-3.0 CRM app on the MIT Frappe framework (version-16). Built via frappe_docker's bench toolchain (bench init frappe + bench get-app crm + bench build). NOT a plain pip build \u2014 the hand-kit forks frappe_docker's production Containerfile.",
-    "source_date_epoch": 1796757923,
-    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r10 was cut (2026-12-08T19:25:23Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch).",
+    "source_date_epoch": 1797082067,
+    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r11 was cut (2026-12-12T13:27:47Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch).",
     "commit": "36bd8859f2a6345a620477bc708d0546e8c3f08a",
     "python_version": "3.14",
     "python_runtime": {
@@ -20,8 +20,8 @@
       "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the hand kit's vendor stage fetches the patch file, pinned by sha256, it ships in vendored/frappecrm-src/python/ beside the tarball, and the offline build checks and applies it again, so a customer's rebuild carries it; drop the patch when the pin moves to a release that contains it), against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release."
     },
     "node_dist": {
-      "version": "24.23.0",
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.24.0",
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
       "_note": "The official nodejs.org build node-v24.23.0-linux-x64.tar.gz; its sha256 is the one https://nodejs.org/dist/v24.23.0/SHASUMS256.txt lists (checked against that file on 2026-12-03). It moved from 24.22.2 with a re-release revision; the reason is recorded in _pin_reasons."
     },
     "_framework_note": "Frappe is pinned to its release TAG v16.53.0 (Dockerfile.vendor ARG FRAPPE_BRANCH, commit e8d41dd0061a checked after the clone), not the floating version-16 branch, so the framework version inside the image is known and stated (audit 2026-09-25). Frappe CRM v1.89.0's pyproject.toml [tool.bench.frappe-dependencies] accepts frappe >=15.0.0,<17.0.0; v16.53.0 is the newest Frappe v16 GA release (2026-10-22), published six hours before crm v1.89.0. crm's frontend compiles Frappe's own ui/src (@framework/ui -> apps/frappe/ui/src): v16.53.0 changes no file under ui/ against v16.52.0 (the framework crm v1.88.0 shipped on), and crm v1.89.0's frontend/package.json is unchanged. Against v16.52.0 (pyproject.toml identical to v16.51.0's) v16.53.0 moves Babel~=2.18, PyJWT~=2.15, pypdf==6.19.0, WeasyPrint==70.0, Werkzeug==3.1.9 and oauthlib~=4.0, adds tzdata and an optional Python Socket.IO realtime server (python -m frappe.realtime.server; its packages are installed, the image keeps running the Node socketio.js, which v16.53.0 still ships), and adds API routes: /api/v2/mcp and the /api/v2/discovery family (System Manager only). erpnext moves to the same v16.53.0 at its v16.52.1 release.",

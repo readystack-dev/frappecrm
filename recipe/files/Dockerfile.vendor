@@ -14,7 +14,7 @@ RUN apt-get update && apt-get -y --download-only --no-install-recommends install
       build-essential pkg-config xz-utils libssl-dev zlib1g-dev libbz2-dev libsqlite3-dev libffi-dev liblzma-dev libzstd-dev uuid-dev libexpat1-dev libncurses-dev libreadline-dev && \
     mkdir -p /debs && cp /var/cache/apt/archives/*.deb /debs/ && echo "vendored $(ls -1 /debs/*.deb | wc -l) CPython build debs"
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796757923
+ARG SOURCE_DATE_EPOCH=1797082067
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY --from=cpython-debs /debs /tmp/cpython-debs
 COPY --from=cpython-src /vendored-python/Python-3.14.11.tar.xz /tmp/Python-3.14.11.tar.xz
@@ -44,8 +44,8 @@ RUN set --; for f in /tmp/cpython-debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"
 #      files minus npm/npx/corepack, which the runtime never runs (supervisord starts `node socketio.js`). It replaces
 #      the nvm installs, which ran an unpinned nvm script and fetched an unverified Node. ----
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
-ARG NODE_VERSION=24.23.0
-ARG NODE_SHA256=87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a
+ARG NODE_VERSION=24.24.0
+ARG NODE_SHA256=dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /nodedist
 RUN curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz" \

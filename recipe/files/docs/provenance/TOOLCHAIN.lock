@@ -1,6 +1,6 @@
 {
   "build_method": "source-rebuild-python",
-  "chain_id": 1500,
+  "chain_id": 1614,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -19,8 +19,8 @@
     "framework_branch": "v16.53.0",
     "framework_repo": "https://github.com/frappe/frappe",
     "node_dist": {
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
-      "version": "24.23.0"
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
+      "version": "24.24.0"
     },
     "python_runtime": {
       "provider": "ubuntu-source",
@@ -30,9 +30,9 @@
     "python_version": "3.14",
     "ref": "v1.90.0",
     "repo": "https://github.com/frappe/crm",
-    "source_date_epoch": 1796757923,
+    "source_date_epoch": 1797082067,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r10 was cut (2026-12-08T19:25:23Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v1.90.0-CE-ubuntu24.04-r11 was cut (2026-12-12T13:27:47Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 36bd8859f2a6, dated 2026-10-29T15:58:12Z (source.commit_epoch)."
   },
   "version": "v1.90.0"
 }
